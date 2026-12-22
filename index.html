@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matura Baza — gra do nauki i przygotowań do matury</title>
+<meta name="description" content="Gra przeglądarkowa do nauki przed maturą: quiz o zasadach CKE, ciekawostki naukowe i językowe oraz baza sprawdzonych, bezpłatnych źródeł i forów.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23191713'/%3E%3Cpath d='M7 24V8h5l4 6 4-6h5v16h-4V14l-5 7-5-7v10z' fill='%23F2B705'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#start" aria-label="Matura Baza — strona startowa">
+      <span class="brand-mark" aria-hidden="true"><span>M</span><span>B</span></span>
+      <span class="brand-txt">
+        <strong>Matura Baza</strong>
+        <small>gra, która uczy</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Nawigacja główna">
+      <a href="#start" data-nav="start">Start</a>
+      <a href="#trening" data-nav="trening">Trening</a>
+      <a href="#ciekawostki" data-nav="ciekawostki">Ciekawostki</a>
+      <a href="#zrodla" data-nav="zrodla">Źródła</a>
+      <a href="#o-grze" data-nav="o-grze">O grze</a>
+    </nav>
+
+    <div class="head-tools" role="group" aria-label="Ustawienia dźwięku i wyglądu">
+      <button class="icon-btn" type="button" id="btn-music" aria-pressed="false" title="Muzyka w tle" aria-label="Muzyka w tle">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="tool-dot" aria-hidden="true"></span>
+      </button>
+      <button class="icon-btn" type="button" id="btn-sfx" aria-pressed="true" title="Efekty dźwiękowe" aria-label="Efekty dźwiękowe">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l5 4V6L7 10H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="tool-dot" aria-hidden="true"></span>
+      </button>
+      <button class="icon-btn" type="button" id="btn-theme" title="Tryb ciemny" aria-label="Tryb ciemny">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="view" id="view-start" data-view="start" aria-labelledby="h-start">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="stamp">2027</span> zasady, ciekawostki, źródła</p>
+          <h1 id="h-start">Powtórka do matury,<br> która wygląda jak gra</h1>
+          <p class="lead">Zagraj w krótkie rundy o zasadach egzaminu, językach i nauce. Każda odpowiedź prowadzi do konkretnego, sprawdzonego źródła — od komunikatów CKE po darmowe publikacje instytucji i fora, na których można zapytać ludzi.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#trening">Zacznij trening</a>
+            <a class="btn btn-ghost" href="#zrodla">Przejdź do bazy źródeł</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>Pytania w grze</dt><dd id="stat-questions">—</dd></div>
+            <div><dt>Źródła w bazie</dt><dd id="stat-sources">—</dd></div>
+            <div><dt>Twój wynik XP</dt><dd id="stat-xp">0</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-card" aria-hidden="true">
+          <div class="card-paper">
+            <p class="paper-label">Przykładowa runda</p>
+            <p class="paper-q">Do ilu egzaminów pisemnych obowiązkowo przystępuje absolwent w 2027 r.?</p>
+            <ul class="paper-opts">
+              <li>do trzech</li>
+              <li class="is-right"><span class="tick">✓</span> do czterech</li>
+              <li>do pięciu</li>
+            </ul>
+            <p class="paper-src">źródło: CKE — o egzaminie</p>
+          </div>
+          <div class="card-note">
+            <strong>4 pisemne + 2 ustne</strong>
+            <span>min. 30% z obowiązkowych</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Trzy tryby, jedna baza</h2>
+        <p>Krótkie sesje po kilka minut — na telefonie w tramwaju i na komputerze przed powtórką.</p>
+      </div>
+
+      <div class="mode-grid">
+        <article class="mode-card">
+          <span class="mode-num">01</span>
+          <h3>Trening</h3>
+          <p>Rundy po 8 pytań z pięciu kategorii. Po każdej odpowiedzi dostajesz wyjaśnienie i link do źródła, więc gra zamienia się w notatkę.</p>
+          <a class="link-arrow" href="#trening">Zagraj rundę</a>
+        </article>
+        <article class="mode-card">
+          <span class="mode-num">02</span>
+          <h3>Ciekawostki</h3>
+          <p>Krótkie karty o egzaminie, języku i nauce. Każda z odnośnikiem do miejsca, w którym można sprawdzić resztę.</p>
+          <a class="link-arrow" href="#ciekawostki">Czytaj karty</a>
+        </article>
+        <article class="mode-card">
+          <span class="mode-num">03</span>
+          <h3>Źródła i ludzie</h3>
+          <p>Filtrowana lista: oficjalne serwisy egzaminacyjne, darmowe materiały, portale naukowe, nauka języków i fora dyskusyjne.</p>
+          <a class="link-arrow" href="#zrodla">Otwórz bazę</a>
+        </article>
+      </div>
+
+      <aside class="exam-strip" aria-labelledby="h-strip">
+        <div class="strip-head">
+          <h2 id="h-strip">Egzamin w skrócie</h2>
+          <a class="small-link" href="https://egzaminy.gov.pl/cke/tresc/o-egzaminie-egzamin-maturalny-formula-2023" target="_blank" rel="noopener">CKE — o egzaminie ↗</a>
+        </div>
+        <ul class="strip-list">
+          <li><strong>4</strong> egzaminy pisemne obowiązkowo, w tym jeden przedmiot dodatkowy na rozszerzeniu</li>
+          <li><strong>2</strong> egzaminy ustne: język polski i język obcy nowożytny</li>
+          <li><strong>30%</strong> minimum z każdego przedmiotu obowiązkowego</li>
+          <li><strong>4–31 maja 2027</strong> termin główny; poprawkowy 23–24 sierpnia 2027</li>
+        </ul>
+        <p class="strip-note">Dotyczy Formuły 2023. Zawsze sprawdź komunikat CKE dla swojego rocznika i typu szkoły.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="view-trening" data-view="trening" aria-labelledby="h-trening" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="h-trening">Trening</h2>
+        <p>Wybierz kategorię i odpowiedz na pytania. Nie ma limitu czasu — chodzi o zrozumienie, nie o refleks.</p>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-bar">
+          <div class="chip-row" id="cat-chips" role="group" aria-label="Kategoria pytań"></div>
+          <div class="quiz-meta">
+            <span id="quiz-progress" class="mono">—</span>
+            <button class="btn btn-small btn-ghost" type="button" id="quiz-reset">Nowa runda</button>
+          </div>
+        </div>
+        <div class="quiz-body" id="quiz-body" aria-live="polite"></div>
+      </div>
+
+      <div class="panel panel-quiet">
+        <h3>Jak liczone są punkty</h3>
+        <p>10 punktów za poprawną odpowiedź plus 2 punkty za każdą kolejną dobrą odpowiedź z rzędu (maksymalnie +10). Błędna odpowiedź zeruje serię. Wynik i rekordy trzymają się w tej karcie do odświeżenia strony — bez konta i bez wysyłania danych.</p>
+        <p class="best-line" id="best-line"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-ciekawostki" data-view="ciekawostki" aria-labelledby="h-ciekawostki" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="h-ciekawostki">Ciekawostki</h2>
+        <p>Krótkie karty z odnośnikiem do źródła. Jeśli coś Cię zaciekawi, link prowadzi do pełnej treści — nie do podsumowania w grze.</p>
+      </div>
+      <div class="chip-row" id="fact-filters" role="group" aria-label="Filtr ciekawostek"></div>
+      <div class="fact-grid" id="fact-grid"></div>
+      <p class="panel-note">Karty to streszczenia treści dostępnych w podanych serwisach. Daty i liczby sprawdź w źródle — materiały bywają aktualizowane.</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-zrodla" data-view="zrodla" aria-labelledby="h-zrodla" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="h-zrodla">Baza źródeł</h2>
+        <p>Oficjalne serwisy, darmowe materiały, portale naukowe, nauka języków i miejsca, gdzie można zapytać innych. Linki sprawdzono 22.12.2026.</p>
+      </div>
+
+      <div class="filters">
+        <label class="search-field">
+          <span>Szukaj w bazie</span>
+          <input type="search" id="resource-search" placeholder="np. matematyka, niemiecki, PAN" autocomplete="off">
+        </label>
+        <div class="chip-row" id="resource-chips" role="group" aria-label="Kategorie źródeł"></div>
+      </div>
+
+      <p class="result-count mono" id="resource-count" aria-live="polite"></p>
+      <ul class="res-list" id="res-list"></ul>
+      <p class="empty" id="res-empty" hidden>Brak wyników dla tego zapytania. Spróbuj krótszej frazy albo wybierz „Wszystko”.</p>
+
+      <div class="panel panel-quiet" role="note">
+        <h3>Co warto wiedzieć o tych linkach</h3>
+        <ul class="plain-list">
+          <li>Serwisy oznaczone jako <strong>oficjalne</strong> prowadzą instytucje publiczne: CKE, ministerstwo, IBE, PAN, NCN, FNP.</li>
+          <li><strong>Fora i społeczności</strong> to treści tworzone przez użytkowników — nie weryfikujemy odpowiedzi. Traktuj je jako miejsce do dyskusji, nie jako wyrocznię.</li>
+          <li>Nie dodajemy grup na Facebooku: ich treści są widoczne dopiero po zalogowaniu i nie da się ich rzetelnie sprawdzić z zewnątrz.</li>
+          <li>Linki zewnętrzne otwierają się w nowej karcie i podlegają regulaminom swoich serwisów.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-o-grze" data-view="o-grze" aria-labelledby="h-o-grze" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="h-o-grze">O grze</h2>
+        <p>Projekt edukacyjny: rozrywka, informacja i punkt startowy do własnej nauki.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="panel">
+          <h3>Autor</h3>
+          <p><strong>Damian Kita</strong></p>
+          <p><a class="link-arrow" href="https://linktr.ee/kitadamian" target="_blank" rel="noopener">linktr.ee/kitadamian ↗</a></p>
+          <h3>Co jest w środku</h3>
+          <ul class="plain-list">
+            <li>Quiz o zasadach egzaminu, językach, lekturach, nauce i źródłach.</li>
+            <li>Karty ciekawostek z odnośnikami do serwisów, które je opisują.</li>
+            <li>Baza źródeł z filtrami: od CKE po fora matematyczne.</li>
+            <li>Tryb ciemny, muzyka w tle i efekty dźwiękowe — do wyłączenia jednym kliknięciem.</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3>Skąd pochodzą informacje</h3>
+          <p>Treści o egzaminie opierają się na stronach Centralnej Komisji Egzaminacyjnej: „O egzaminie maturalnym” (Formuła 2023), informatorach, komunikatach w BIP CKE i serwisie z materiałami egzaminacyjnymi. Ciekawostki i opisy instytucji to streszczenia tego, co publikują same serwisy.</p>
+          <h3>Czego gra nie robi</h3>
+          <ul class="plain-list">
+            <li>Nie zastępuje informatora CKE ani komunikatów dla Twojego rocznika.</li>
+            <li>Nie podaje progów ani terminów rekrutacji na konkretne uczelnie — brakuje na to wiarygodnych, wspólnych danych.</li>
+            <li>Nie ocenia prac pisemnych i nie generuje wypracowań.</li>
+            <li>Nie zbiera danych osobowych: wynik i ustawienia zostają w tej karcie przeglądarki i nie są nigdzie wysyłane.</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3>Dźwięk i dostępność</h3>
+          <p>Muzyka w tle jest generowana na bieżąco w przeglądarce (żadnych plików audio z zewnątrz), więc nie wymaga pobierania i nie ma problemów z licencjami. Domyślnie jest wyłączona — włączasz ją przyciskiem nuty w nagłówku.</p>
+          <p>Gra działa bez myszy: nawigacja klawiaturą, wybór odpowiedzi klawiszami 1–4, potwierdzenie Enterem. Respektuje ustawienie „ogranicz animacje” w systemie.</p>
+          <h3>Uwaga</h3>
+          <p>Materiały CKE i innych instytucji bywają aktualizowane. Przed egzaminem sprawdź wersję dokumentu i datę publikacji w źródle.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Matura Baza</strong> — gra edukacyjna. Autor: Damian Kita, <a href="https://linktr.ee/kitadamian" target="_blank" rel="noopener">linktr.ee/kitadamian</a>.</p>
+    <p class="foot-small">Źródła zewnętrzne: CKE, MEN, IBE, ORE, PAN, NCN, FNP, British Council, BBC, Goethe-Institut i in. Linki otwierają się w nowej karcie. Informacje o egzaminie dotyczą Formuły 2023 i roku 2027 — sprawdź komunikat dla swojego rocznika.</p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Nawigacja mobilna">
+  <a href="#start" data-nav="start"><span aria-hidden="true">◎</span>Start</a>
+  <a href="#trening" data-nav="trening"><span aria-hidden="true">✦</span>Trening</a>
+  <a href="#ciekawostki" data-nav="ciekawostki"><span aria-hidden="true">✳</span>Ciekawostki</a>
+  <a href="#zrodla" data-nav="zrodla"><span aria-hidden="true">⌗</span>Źródła</a>
+  <a href="#o-grze" data-nav="o-grze"><span aria-hidden="true">ⓘ</span>O grze</a>
+</nav>
+
+<noscript>
+  <div class="wrap"><p class="panel">Ta gra potrzebuje włączonego JavaScriptu. Źródła i tak możesz otworzyć bezpośrednio: CKE (egzaminy.gov.pl), ZPE (zpe.gov.pl), Nauka w Polsce (naukawpolsce.pl).</p></div>
+</noscript>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
